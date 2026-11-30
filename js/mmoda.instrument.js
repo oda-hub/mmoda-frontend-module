@@ -994,9 +994,9 @@ function panel_title(outputname, param) {
       }
     });
 
-    $("body").on('click', '.result-panel .show-js9', function (e) {
+    $("body").on('click', '.result-panel .show-aladin', function (e) {
       e.preventDefault();
-      display_image_js9($(this).data("image_file_path"), $(this).data());
+      display_image_aladin($(this).data("image_file_path"), $(this).data());
     });
 
     $("body").on('click', '.result-panel .show-log', function (e) {
@@ -2601,9 +2601,9 @@ function panel_title(outputname, param) {
       };
 
       if (typeof image !== 'undefined' && image.hasOwnProperty('file_path')) {
-        var button = dbutton.clone().addClass('show-js9');
+        var button = dbutton.clone().addClass('show-aladin');
         button.data("image_file_path", image.file_path);
-        button.append("JS9");
+        button.append("Aladin Lite");
         toolbar.append(button);
       }
 
@@ -3037,13 +3037,13 @@ function panel_title(outputname, param) {
     dbutton.data("datetime", datetime);
 
 
-    // Add button "JS9" : show the image in JS9 (DS9)
+    // Add button "Aladin Lite" : show the FITS image in Aladin Lite
     if (data.image.hasOwnProperty('file_path')) {
-      var button = dbutton.clone().addClass('show-js9');
+      var button = dbutton.clone().addClass('show-aladin');
       button.data("image_file_path", data.image.file_path);
       button.data("E1_keV", data.analysis_parameters.E1_keV);
       button.data("E2_keV", data.analysis_parameters.E2_keV);
-      button.append("JS9");
+      button.append("Aladin Lite");
       toolbar.append(button);
     }
 
@@ -3234,21 +3234,32 @@ function panel_title(outputname, param) {
     });
   }
 
-  function display_image_js9(image_file_path, data) {
-    var js9_ext_id = Drupal.settings.mmoda[instrument].js9_ext_id;
+  function display_image_aladin(image_file_path, data) {
     var panel_ids = $(".instrument-params-panel",
-      ".instrument-panel.active").insert_new_panel(desktop_panel_counter++, 'js9', data.datetime);
-    $('#' + panel_ids.panel_body_id).append($('<iframe>', {
-      src: 'dispatch-data/api/v1.0/oda/get_js9_plot?file_path=' + image_file_path + '&ext_id=' + js9_ext_id,
-      id: 'js9iframe',
-      width: '650',
-      height: '700',
-      frameborder: 0,
-      scrolling: 'no'
-    }));
+      ".instrument-panel.active").insert_new_panel(desktop_panel_counter++, 'aladin', data.datetime);
+    var viewer_id = 'aladin-lite-' + panel_ids.panel_body_id;
+    var image_url = 'dispatch-data/api/v1.0/oda/product/' + image_file_path.split('/').map(encodeURIComponent).join('/');
+    var viewer = $('<div>').attr('id', viewer_id).css({
+      width: '100%',
+      height: '700px'
+    });
 
+    $('#' + panel_ids.panel_body_id).append(viewer);
     $('#' + panel_ids.panel_id + ' .panel-heading .panel-title').html(panel_title('', data));
     $('#' + panel_ids.panel_id).highlight_result_panel();
+
+    if (typeof A === 'undefined') {
+      viewer.text('Unable to load Aladin Lite.');
+      return;
+    }
+
+    A.init.then(function () {
+      var aladin = A.aladin('#' + viewer_id, {
+        cooFrame: 'icrs',
+        log: false
+      });
+      aladin.displayFITS(image_url);
+    });
   }
 
 })(jQuery);
