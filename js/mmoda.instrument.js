@@ -3240,7 +3240,7 @@ function panel_title(outputname, param) {
     var viewer_id = 'aladin-lite-' + panel_ids.panel_body_id;
     var image_url = 'dispatch-data/api/v1.0/oda/product/' + image_file_path.split('/').map(encodeURIComponent).join('/');
     var viewer = $('<div>').attr('id', viewer_id).css({
-      width: '100%',
+      width: '650px',
       height: '700px'
     });
 
