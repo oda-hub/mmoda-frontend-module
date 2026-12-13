@@ -3259,6 +3259,8 @@ function panel_title(outputname, param) {
         log: false
       });
       aladin.displayFITS(image_url);
+    }).catch(function () {
+      viewer.text('Unable to load Aladin Lite.');
     });
   }
 
