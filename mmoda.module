@@ -357,6 +357,7 @@ function mmoda_main_block_content()
 
   drupal_add_js('https://cdn.bokeh.org/bokeh/release/bokeh-3.1.1.min.js', 'external');
   drupal_add_js('https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.1.1.min.js', 'external');
+  drupal_add_js('https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js', 'external');
 
   $items = array();
 
@@ -418,7 +419,6 @@ function mmoda_main_block_content()
 
     $core_module_name = pathinfo(__FILE__, PATHINFO_FILENAME);
     $mmoda_js_settings[$instrument_name]['enable_use_catalog'] = isset($mmoda_settings['instruments'][$instrument_name]['enable_use_catalog']) ? $mmoda_settings['instruments'][$instrument_name]['enable_use_catalog'] : true;
-    $mmoda_js_settings[$instrument_name]['js9_ext_id'] = isset($mmoda_settings['instruments'][$instrument_name]['js9_ext_id']) ? $mmoda_settings['instruments'][$instrument_name]['js9_ext_id'] : 4;
   }
   drupal_add_js(array(
     $core_module_name => $mmoda_js_settings
@@ -977,5 +977,4 @@ function mmodahide_default_rules_configuration()
 
   return $rules;
 }
-
 

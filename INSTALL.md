@@ -112,6 +112,9 @@ advanced features to any HTML table.
 interactive visualization library used to display, images, spectra and
 light curves
 
+\- [Aladin Lite](https://aladin.cds.unistra.fr/AladinLite/) : a
+JavaScript sky atlas used to display FITS images interactively
+
 ## MMODA modules
 
 MMODA is composed of a set of modules : a core module and one module
