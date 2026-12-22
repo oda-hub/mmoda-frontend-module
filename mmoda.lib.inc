@@ -306,9 +306,8 @@ function _mmoda_get_help_page_weight()
   $result = $query->entityCondition('entity_type', 'node')
     ->entityCondition('bundle', 'mmoda_help_page')
     ->execute();
-  $nodes = node_load_multiple(array_keys($result['node']));
+  $nodes = empty($result['node']) ? array() : node_load_multiple(array_keys($result['node']));
 
-  $node = node_load();
   $max_weight = - 1000;
   $books = array();
   foreach ($nodes as $node) {

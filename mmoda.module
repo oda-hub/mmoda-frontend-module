@@ -304,7 +304,7 @@ function mmoda_main_block_content()
   }
 
   if (isset($_SERVER["HTTP_REFERER"]) and strlen($_SERVER["HTTP_REFERER"]) and ! (isset($_SERVER['QUERY_STRING']) and strlen($_SERVER["QUERY_STRING"])) and ! isset($_SESSION['url_parameters'])) {
-    parse_str(parse_url($_SERVER["HTTP_REFERER"] ?? '', PHP_URL_QUERY) ?? '', $params);
+    parse_str((string) parse_url($_SERVER["HTTP_REFERER"], PHP_URL_QUERY), $params);
   } else {
     $params = drupal_get_query_parameters();
   }
@@ -435,7 +435,7 @@ function _mmoda_cmp_instruments_weights($i1, $i2)
   $max_weight = PHP_INT_MAX - 0.1 * PHP_INT_MAX;
   $w1 = (array_key_exists('weight', $i1) and is_int($i1['weight'])) ? $i1['weight'] : $max_weight;
   $w2 = (array_key_exists('weight', $i2) and is_int($i2['weight'])) ? $i2['weight'] : $max_weight;
-  return $w1 - $w2;
+  return $w1 <=> $w2;
 }
 
 /**

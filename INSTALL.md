@@ -21,6 +21,11 @@ MMODA pre-requisites are :
 \- a set of external libraries, and  
 \- a theme : the look and feel of a Drupal web site.
 
+For PHP 8, use a Drupal 7 distribution and contributed modules that support
+the selected PHP 8 version. Drupal core, the theme, and contributed modules
+are maintained separately from this repository and must also be checked when
+upgrading the PHP runtime.
+
 ## Drupal modules
 
 \- [CKEditor](https://www.drupal.org/project/ckeditor) :
